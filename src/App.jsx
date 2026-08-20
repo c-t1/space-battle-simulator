@@ -54,29 +54,3 @@ const isGameOver = playerHealth <= 0 || enemyHealth <= 0
 
 }
 export default App
-
-// setPlayerHealth(playerHealth - Math.floor(Math.random() * 10)) set as a damage variable instead, this will give negative numbers;
-// setEnemyHealth(enemyHealth - Math.floor(Math.random() * 10));
-
-// import {useEffect, useState } from "react";
-// function App() {
-
-const [number, setNumber] = useState(0);
-
-useEffect(() => {
-  console.log("effect")
-  //toggle
-
-  setInterval(() => {
-    setNumber(prev=>prev+1);
-  }, 1000);
-
-  return ()=> {
-    clearInterval(interval) //clean up function
-  }
-}, []);
-
-return <div>{number} cleaning time</div>
-
-//const controller = new AbortController(); cancels an API requests
-
