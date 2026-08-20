@@ -1,0 +1,64 @@
+.App {
+  display: flex;
+  flex-direction: column;  
+  align-items: center;     
+}
+
+.RestartButton {
+  background-color: #0066cc;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.RestartButton:hover {
+  background-color: #0052a3;
+}
+
+.FireButton {
+  background-color: #cc1100;
+  color: #000000;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.FireButton:hover {
+  background-color: #f4a60c;
+}
+
+.GameOverMessage {
+    font-size: 4rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.RoundOverview {
+    font-size: 2rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.SpaceShips {
+    font-size: 2rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.Ufo {
+    font-size: 2rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
