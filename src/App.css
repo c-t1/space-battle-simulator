@@ -1,64 +1,136 @@
 .App {
   display: flex;
-  flex-direction: column;  
-  align-items: center;     
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  width: 100%;
+  max-width: 660px;
 }
 
+.App h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 6vw, 2.9rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  text-shadow: 0 0 24px var(--glow), 0 0 60px rgba(78, 168, 255, 0.18);
+}
+
+/* --- Buttons --- */
+
+.FireButton,
 .RestartButton {
-  background-color: #0066cc;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.85rem 2.4rem;
+  border: none;
+  border-radius: 999px;
   color: #ffffff;
-  font-size: 1rem;
-  font-weight: 600;
-  padding: 12px 24px;
-  border-radius: 6px;
   cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
+.FireButton:hover,
 .RestartButton:hover {
-  background-color: #0052a3;
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.FireButton:active,
+.RestartButton:active {
+  transform: translateY(0);
+}
+
+.FireButton:focus-visible,
+.RestartButton:focus-visible {
+  outline: 2px solid var(--player);
+  outline-offset: 3px;
 }
 
 .FireButton {
-  background-color: #cc1100;
-  color: #000000;
-  font-size: 1rem;
+  background: linear-gradient(180deg, #ff6a5c 0%, #e5271b 100%);
+  box-shadow: 0 8px 26px rgba(229, 39, 27, 0.4);
+}
+
+.RestartButton {
+  background: linear-gradient(180deg, #5b9bff 0%, #2563eb 100%);
+  box-shadow: 0 8px 26px rgba(37, 99, 235, 0.4);
+}
+
+/* --- Ship health panels --- */
+
+.ShipPanels {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+}
+
+.SpaceShips,
+.Ufo {
+  flex: 1;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.4rem 1rem;
+  font-size: 1.35rem;
   font-weight: 600;
-  padding: 12px 24px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.FireButton:hover {
-  background-color: #f4a60c;
-}
-
-.GameOverMessage {
-    font-size: 4rem;
-    font-weight: 600;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: center;
-}
-
-.RoundOverview {
-    font-size: 2rem;
-    font-weight: 600;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 .SpaceShips {
-    font-size: 2rem;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
+  border-top: 3px solid var(--player);
 }
 
 .Ufo {
-    font-size: 2rem;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
+  border-top: 3px solid var(--enemy);
+}
+
+/* --- Round commentary --- */
+
+.RoundOverview {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.RoundOverview p {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* --- Game over banner --- */
+
+.GameOverMessage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 3.5rem;
+}
+
+.GameOverMessage p {
+  margin: 0;
+  font-size: clamp(1.4rem, 4.5vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-align: center;
+  text-shadow: 0 0 22px rgba(255, 255, 255, 0.18);
+}
+
+@media (max-width: 480px) {
+  .ShipPanels {
+    flex-direction: column;
+  }
 }

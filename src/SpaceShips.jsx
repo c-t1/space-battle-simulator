@@ -2,7 +2,7 @@ function SpaceShips ({playerHealth, enemyHealth}) {
 
 
     return (
-        <div>
+        <div className="ShipPanels">
             <p  className="SpaceShips">
                 🧑‍🚀 Health: {playerHealth} 
             </p>
